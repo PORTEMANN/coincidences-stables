@@ -1,0 +1,26 @@
+{
+  "acte": "GEL DE LA CARTE GAMMES-MCS (jalon 3 v2)",
+  "horodatage_utc": "2026-12-08T15:22:24Z",
+  "convention": "SHA-256 des octets courants ; carte et script immuables après cet acte",
+  "carte": "carte_gammes_mcs.json",
+  "sha256_carte": "4128649e5a85d4d88731e4a9849ed2dfdd87909428e18c0bab1e74b566572820",
+  "script": "mcs_carte_gammes.py",
+  "sha256_script": "42e07abdcc140abdba96f208d4accd6356282deb12d0586d539a483beef88ebc",
+  "donnees": {
+    "chemin_depuis_racine_clone": "../koilon-scale-e8/data/anu_table_2.csv",
+    "sha256": "01eb984d13d60897475a47e46dcddc769d937d5d0d9611c514f019aaf80ddfbb",
+    "description": "Table n° 2 de la Chimie Occulte : 92 comptages N_ANU, Z=1..92, H=18, U=4267"
+  },
+  "dependances": {
+    "code/mcs_score_v2.py": "2965aef1993cd7fceab76eccbc7e20a13cfa65cbdd4d4199e73d8d4195b7ec24",
+    "code/prng_chacha.py": "b9f5b3c8b08292272fc8b35a0dba70b9b45bd823e7e4938499ae4a8aaf318c44"
+  },
+  "demonstration_puissance": {
+    "journal": "validation/journal_puissance_gammes_mcs.jsonl",
+    "sha256_journal": "58cbd5312587828df3f3663bf09d4482f5f4a7fcfb40f09a80ed3d43053cb497",
+    "decision": "SCELLABLE"
+  },
+  "genese_journal": "GENESIS-MCS-V2-GEL-GAMMES",
+  "chainon_precedent_gel_cartes": "f3e61dee869a236ffcdc8382f5cd4bfe1aabbcf40ed81de89344ba1baebf77f6",
+  "tete_journal": "c78859efb1d5b54bf48a70fdd2b846b1690a420e9f9b1e3041bd0e3784b05842"
+}

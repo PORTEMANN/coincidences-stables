@@ -1,0 +1,139 @@
+{
+  "schema": "MCS-v2.0",
+  "id": "GAMMES-MCS",
+  "version": "1.0",
+  "date_protocole": "2026-12-08",
+  "statut": "CANDIDAT_AVANT_GEL",
+  "titre": "Match des gammes 9/8 contre 2^(1/12) sur les rapports ANU",
+  "question": "L'avantage de la gamme tempérée B sur la gamme pythagoricienne A survit-il au nul global par permutation et aux déformations, simultanément en RMS log et en RMS/pas ?",
+  "portee": {
+    "nature": "carte de stabilité rétrospective d'un match déjà publié, pas test hors échantillon",
+    "regard_ailleurs": "match_gammes.py et MATCH_GAMMES_RESULTAT.md lus et déclarés avant rédaction",
+    "interdiction": "aucune validation des ANU, du Koïlon, d'Ouspensky ou d'une ontologie ; aucune moyenne entre garanties",
+    "point_critique": "La victoire RMS de B est structurelle : sa grille est environ 2,04 fois plus dense. RMS/pas est une garantie à part entière ; Sigma est le minimum des deux métriques et de toutes les déformations."
+  },
+  "sources": {
+    "donnees": {
+      "chemin_depuis_racine_clone": "../koilon-scale-e8/data/anu_table_2.csv",
+      "sha256": "01eb984d13d60897475a47e46dcddc769d937d5d0d9611c514f019aaf80ddfbb",
+      "description": "Table n° 2 de la Chimie Occulte : 92 comptages N_ANU, Z=1..92, H=18, U=4267"
+    },
+    "match_original": {
+      "script": "../_commun/match_gammes.py",
+      "sha256_script": "3a255ce249c45fa652e49e6dc9781ecfb0a621ba01ca47b89f3059f52bf856d0",
+      "resultat": "../_commun/MATCH_GAMMES_RESULTAT.md",
+      "sha256_resultat": "b6e136c48c262ac132a7cf47b59116fce5767e42a5739bdf6b7b323c4661bdb9"
+    }
+  },
+  "dictionnaire_tau": "Les comptages rangés par Z donnent 91 rapports individuels r_i=N(Z)/N(Z-1), puis leurs distances log au degré entier le plus proche de chaque grille. La moyenne géométrique téléscopée est interdite.",
+  "gammes": {
+    "A": {
+      "nom": "pythagoricienne 9/8 (Ouspensky)",
+      "generateur": 1.125
+    },
+    "B": {
+      "nom": "tempérée 2^(1/12) (Koïlon)",
+      "generateur_expression": "2**(1/12)"
+    }
+  },
+  "garanties": [
+    {
+      "id": "RMS",
+      "score": "RMS des d_i=log distance au degré le plus proche",
+      "mesure_m": "RMS_A-RMS_B ; positif favorise B",
+      "question": "proximité brute sur l'axe log"
+    },
+    {
+      "id": "RMS_PAS",
+      "score": "RMS/pas_log de chaque gamme, en unités de degré",
+      "mesure_m": "RMS_A/pas_A-RMS_B/pas_B ; positif favorise B",
+      "question": "proximité après retrait du biais mécanique de densité",
+      "reference_uniforme": "1/sqrt(12), diagnostic seulement"
+    }
+  ],
+  "deformations": [
+    {
+      "id": "g0_canonique",
+      "regle": "les 91 rapports Z=2..92"
+    },
+    {
+      "id": "g1_sans_He",
+      "regle": "retirer le seul rapport dont Z=2 ; tester la dépendance à He=4, exactement 24 demi-tons"
+    },
+    {
+      "id": "g2_Z15_92",
+      "regle": "retenir les rapports dont 15<=Z<=92"
+    },
+    {
+      "id": "g3_sous_echantillon_80",
+      "regle": "retenir 73 indices distincts parmi 91, triés, tirés une fois par ChaCha20 avec une clé publique dérivée de la carte et des données ; même masque pour l'observé et chaque nul"
+    }
+  ],
+  "nul_global": {
+    "type": "permutation des 92 comptages N_ANU entre positions Z fixes",
+    "nombre": 10000,
+    "prng": "ChaCha20-IETF du dépôt, nonce nul",
+    "cle": "SHA256('MCS-J4|GAMMES-MCS|'+sha256_carte+'|'+sha256_donnees)",
+    "recalcul": "chaque permutation régénère les 91 rapports et toutes les déformations",
+    "mu_u": "moyenne et écart-type population des mesures nulles, par garantie et déformation",
+    "p_empirique": "(1+nombre de témoins avec m>=m_obs)/(10001), unilatéral dans le sens favorable à B"
+  },
+  "operateur": {
+    "z": "(m_obs-mu_null)/u_null",
+    "Sigma_par_garantie": "minimum de z sur les quatre déformations",
+    "Sigma": "minimum sur les huit couples garantie×déformation",
+    "agregation_interdite": "moyenne, vote ou compensation de RMS/pas par RMS"
+  },
+  "controles_instrument": [
+    {
+      "id": "c1_B_sur_grille",
+      "reference": "rapports canoniques projetés exactement sur les degrés de B",
+      "effet": "minimum des deux z de la référence sous le nul canonique",
+      "attente": "positif, puissance absolue >=2"
+    },
+    {
+      "id": "c2_A_sur_grille",
+      "reference": "rapports canoniques projetés exactement sur les degrés de A",
+      "effet": "minimum des deux z de la référence sous le nul canonique",
+      "attente": "négatif, puissance absolue >=2"
+    }
+  ],
+  "tolerances": {
+    "seuil_match_nul_relatif": 0.005,
+    "regle_match_nul": "marge=|score_A-score_B|/max(score_A,score_B) ; marge<0,5% déclare le match nul pour cette métrique",
+    "u_nul_min": 1e-12,
+    "flottant": 1e-15,
+    "seuil_CS_plus": 3.0,
+    "borne_CSp": 2.0,
+    "borne_CSi": -2.0,
+    "puissance_controle_min": 2.0
+  },
+  "conditions_mort": [
+    "u_null<=1e-12 ou donnée non conforme : B3-FAIL machine, aucun verdict scientifique",
+    "un contrôle d'instrument de puissance absolue<2 : CS0",
+    "-2<Sigma<2 : CS−, artefact probable et B3-FAIL",
+    "Sigma<=-2 : CSi, inversion stable ; en particulier une victoire RMS de B accompagnée d'une défaite RMS/pas ne peut pas devenir CS+",
+    "toute modification de carte, code, données, graines, garanties ou déformations après gel exige une nouvelle carte"
+  ],
+  "verdicts": {
+    "CS+": "Sigma>=3 et contrôles puissants",
+    "CSp": "2<=Sigma<3 et contrôles puissants",
+    "CS−": "-2<Sigma<2 et contrôles puissants",
+    "CSi": "Sigma<=-2 et contrôles puissants",
+    "CS0": "au moins un contrôle muet"
+  },
+  "demonstration_puissance_avant_gel": {
+    "donnees": "table synthétique de 92 comptages, indépendante de la table ANU",
+    "nuls": 2000,
+    "exigence": "les deux références projetées sont résolues à |effet|>=2 ; un banc simulé muet rend CS0",
+    "journal": "validation/journal_puissance_gammes_mcs.jsonl"
+  },
+  "artefacts": {
+    "script": "mcs_carte_gammes.py",
+    "acte_gel": "scellement/GEL-GAMMES-MCS.json",
+    "journal_gel": "scellement/journal_gel_gammes_mcs.jsonl",
+    "resultat": "resultats/gammes_mcs_resultats.json",
+    "journal_execution": "journal/JALON-GAMMES-MCS.jsonl"
+  },
+  "publication": "Publier scores, marges, z par garantie et déformation, paramètres du nul, p empiriques, contrôles, Sigma, verdict et têtes de chaîne, quel que soit le résultat."
+}
